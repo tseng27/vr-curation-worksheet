@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 漫遊美術館｜我的 VR 虛擬策展學習單</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Noto Sans TC', sans-serif; background: #f7f5f2; }
+  .section-card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .section-header { background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%); color: white; }
+  input[type="text"], textarea, select { transition: all 0.2s; }
+  input[type="text"]:focus, textarea:focus { border-color: #2c5282; box-shadow: 0 0 0 3px rgba(44,82,130,0.1); }
+  .canvas-container { border: 2px dashed #cbd5e0; border-radius: 8px; background: #fafafa; }
+  canvas { touch-action: none; cursor: crosshair; }
+  .work-row { transition: all 0.2s; }
+  .work-row:hover { background: #f8fafc; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .section-card { box-shadow: none; border: 1px solid #e2e8f0; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="min-h-screen pb-12">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-800 to-slate-700 text-white py-6 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm opacity-80">美術科｜高三 L4 漫遊美術館</p>
+          <h1 class="text-2xl md:text-3xl font-bold mt-1">04 漫遊美術館｜我的 VR 虛擬策展</h1>
+          <p class="text-sm opacity-80 mt-1">策展學習單（線上填寫版）</p>
+        </div>
+        <div class="text-right text-sm opacity-80">
+          <p>教師：曾國正</p>
+          <p class="mt-1">自動儲存已啟用</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <!-- 學生基本資料 -->
+    <div class="section-card p-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">班級</label>
+          <input type="text" id="className" placeholder="例：三年A班" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+          <input type="text" id="studentName" placeholder="請輸入姓名" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">座號</label>
+          <input type="text" id="seatNumber" placeholder="座號" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 從生活出發 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">01｜從生活出發｜找出我真正想說的事</h2>
+        <p class="text-sm opacity-90 mt-1">沒有標準題目。從最近的經驗、感受、喜歡或在意的事情開始。</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">我最近最在意的 3 件事／3 種心情</label>
+          <p class="text-xs text-gray-500 mb-2">例如：自由、離別、壓力、歸屬、環境、友情</p>
+          <textarea id="concerns" rows="3" placeholder="請寫下你最近最在意的三件事或三種心情..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">我為什麼想把這個主題做成展覽？它跟我的生活有什麼關係？</label>
+          <textarea id="whyExhibition" rows="4" placeholder="請說明你的動機與這個主題和你生活的連結..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 我的策展提案 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">02｜我的策展提案｜命名、觀眾與理念</h2>
+        <p class="text-sm opacity-90 mt-1">策展不是把作品排整齊，而是透過選擇與安排，讓觀眾理解一個觀點。</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">展覽主標題</label>
+            <input type="text" id="mainTitle" placeholder="請輸入展覽主標題" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">展覽副標題（可選）</label>
+            <input type="text" id="subTitle" placeholder="副標題（可不填）" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">我想邀請誰來看？</label>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center"><input type="checkbox" value="同學" class="audience-check mr-1.5 rounded">同學</label>
+            <label class="inline-flex items-center"><input type="checkbox" value="家人" class="audience-check mr-1.5 rounded">家人</label>
+            <label class="inline-flex items-center"><input type="checkbox" value="老師" class="audience-check mr-1.5 rounded">老師</label>
+            <label class="inline-flex items-center"><input type="checkbox" value="所有人" class="audience-check mr-1.5 rounded">所有人</label>
+            <label class="inline-flex items-center">其他：<input type="text" id="audienceOther" placeholder="請說明" class="ml-1 px-2 py-1 border border-gray-300 rounded w-32"></label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">策展理念｜我想讓觀眾看見什麼、感受到什麼、帶走什麼？</label>
+          <p class="text-xs text-gray-500 mb-2">請用自己的話寫 2–3 句</p>
+          <textarea id="curatorialConcept" rows="4" placeholder="寫下你的策展理念..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 作品選擇 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">03｜作品選擇｜每一件作品為什麼要出現？</h2>
+        <p class="text-sm opacity-90 mt-1">先規劃 3 件核心作品；可再加選至 5 件。可沿用 L3 藝術杯墊或提出新的創作。</p>
+      </div>
+      <div class="p-5">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm" id="worksTable">
+            <thead>
+              <tr class="bg-gray-50 text-left">
+                <th class="px-3 py-2 w-10">#</th>
+                <th class="px-3 py-2">作品名稱／形式／材料</th>
+                <th class="px-3 py-2">它與展覽主題的關係（想表達什麼）</th>
+                <th class="px-3 py-2 w-16 no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="worksBody">
+              <!-- 動態產生 -->
+            </tbody>
+          </table>
+        </div>
+        <button type="button" id="addWorkBtn" class="mt-3 text-sm text-blue-600 hover:text-blue-800 font-medium no-print">＋ 新增作品（最多 5 件）</button>
+        
+        <div class="mt-6 pt-4 border-t">
+          <label class="block text-sm font-medium text-gray-700 mb-2">如果只能留下其中一件，我最想保留</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="keepOne" class="px-3 py-2 border border-gray-300 rounded-lg">
+              <option value="">請選擇</option>
+            </select>
+            <span class="text-sm text-gray-600">，因為：</span>
+          </div>
+          <textarea id="keepOneReason" rows="2" placeholder="為什麼最想保留這一件？" class="w-full mt-2 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+        <p class="text-xs text-gray-500 mt-4">小提醒｜引用他人作品要標示作者與來源；AI 生成的作品也要清楚說明製作方式。</p>
+      </div>
+    </section>
+
+    <!-- 04 展場規劃 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">04｜展場規劃｜我要如何帶觀眾看展？</h2>
+        <p class="text-sm opacity-90 mt-1">請畫出展場配置，標上入口、3 件展品、主要觀看位置、觀看順序及燈光／色彩。</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">草圖區｜鳥瞰平面圖或展場透視草圖</label>
+          <div class="canvas-container p-2">
+            <canvas id="sketchCanvas" width="800" height="450" class="w-full bg-white rounded"></canvas>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-2 no-print">
+            <button type="button" id="clearCanvas" class="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded">清除畫布</button>
+            <label class="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded cursor-pointer">
+              上傳手繪照片
+              <input type="file" id="uploadSketch" accept="image/*" class="hidden">
+            </label>
+            <span class="text-xs text-gray-500 self-center">可用滑鼠或手指直接在畫布上繪製</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">觀眾進來第一眼，我想讓他看到</label>
+            <input type="text" id="firstSight" placeholder="第一眼要看到什麼" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">原因</label>
+            <input type="text" id="firstSightReason" placeholder="為什麼？" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 AI × 360° VR 實作 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">05｜AI × 360° VR 實作｜把想法轉為可觀看的展覽</h2>
+        <p class="text-sm opacity-90 mt-1">先用文字描述自己的空間，再請 AI 協助生成；不要讓 AI 自行替你決定展覽主題。</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">我選擇的空間</label>
+          <div class="space-y-1">
+            <label class="flex items-center"><input type="radio" name="spaceType" value="AI 生成虛擬美術館" class="mr-2">AI 生成虛擬美術館</label>
+            <label class="flex items-center"><input type="radio" name="spaceType" value="360 相機拍攝真實空間" class="mr-2">360 相機拍攝真實空間</label>
+            <label class="flex items-center"><input type="radio" name="spaceType" value="兩者結合" class="mr-2">兩者結合</label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">空間設定：建築風格／材質／色彩／光線／作品位置</label>
+          <textarea id="spaceSetting" rows="4" placeholder="請詳細描述你的空間設定..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+        
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+          <p class="text-sm font-medium text-amber-900 mb-2">上傳 Kuula 前，自我檢查：</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+            <label class="flex items-center"><input type="checkbox" class="check-item mr-2" value="全景比例2:1；測試尺寸4096×2048">全景比例 2:1；測試尺寸 4096×2048</label>
+            <label class="flex items-center"><input type="checkbox" class="check-item mr-2" value="左右接縫、地板與天花板合理">左右接縫、地板與天花板合理</label>
+            <label class="flex items-center"><input type="checkbox" class="check-item mr-2" value="人物／物件沒有明顯重複或變形">人物／物件沒有明顯重複或變形</label>
+            <label class="flex items-center"><input type="checkbox" class="check-item mr-2" value="展品位置、說明與觀眾視線一致">展品位置、說明與觀眾視線一致</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">我使用 AI 協助的部分</label>
+            <input type="text" id="aiAssistance" placeholder="AI 幫我做了什麼" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">我自己做的關鍵決定</label>
+            <input type="text" id="ownDecisions" placeholder="我自己決定了什麼" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Kuula 展覽網址</label>
+            <input type="url" id="kuulaUrl" placeholder="https://kuula.co/..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">展覽 QR Code（可上傳圖片）</label>
+            <input type="file" id="qrUpload" accept="image/*" class="w-full text-sm">
+            <img id="qrPreview" class="mt-2 max-h-32 hidden rounded border" alt="QR Code 預覽">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 展覽開幕 -->
+    <section class="section-card overflow-hidden">
+      <div class="section-header px-5 py-3">
+        <h2 class="font-bold text-lg">06｜展覽開幕｜觀眾回饋與我的反思</h2>
+        <p class="text-sm opacity-90 mt-1">請邀請至少 1 位同學觀看，記下對方的感受，再判斷是否達成自己的策展目的。</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">同學看到我的展覽後，最有感覺的是</label>
+          <textarea id="peerFeedback" rows="3" placeholder="同學的回饋..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">如果能再修改一次，我會調整</label>
+          <p class="text-xs text-gray-500 mb-1">請寫出具體作品、配置或說明的修改</p>
+          <textarea id="revisionPlan" rows="3" placeholder="我想調整的地方..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">這次我發現「策展」和「單純把作品放出來」最大的不同是</label>
+          <textarea id="curatingDifference" rows="3" placeholder="你的反思..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 操作按鈕 -->
+    <div class="flex flex-wrap gap-3 justify-center no-print py-4">
+      <button type="button" id="printBtn" class="px-6 py-2.5 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-medium">列印／儲存為 PDF</button>
+      <button type="button" id="exportBtn" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">匯出填寫內容</button>
+      <button type="button" id="resetBtn" class="px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium">清除全部</button>
+    </div>
+
+    <footer class="text-center text-sm text-gray-500 pt-4 border-t">
+      美術科｜高三 L4 漫遊美術館　教師：曾國正<br>
+      <span class="text-xs">資料僅儲存在你的瀏覽器中，不會上傳到任何伺服器</span>
+    </footer>
+  </main>
+
+<script>
+const STORAGE_KEY = 'vr_curation_worksheet_v1';
+let works = [
+  { name: '', media: '', relation: '' },
+  { name: '', media: '', relation: '' },
+  { name: '', media: '', relation: '' }
+];
+
+// ========== 畫布繪圖 ==========
+const canvas = document.getElementById('sketchCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+let lastX = 0, lastY = 0;
+
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+}
+
+function startDraw(e) {
+  e.preventDefault();
+  drawing = true;
+  const pos = getPos(e);
+  lastX = pos.x; lastY = pos.y;
+}
+function draw(e) {
+  if (!drawing) return;
+  e.preventDefault();
+  const pos = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(lastX, lastY);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.strokeStyle = '#1a202c';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  lastX = pos.x; lastY = pos.y;
+  saveData();
+}
+function stopDraw() { drawing = false; }
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', draw);
+canvas.addEventListener('mouseup', stopDraw);
+canvas.addEventListener('mouseleave', stopDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: false });
+canvas.addEventListener('touchmove', draw, { passive: false });
+canvas.addEventListener('touchend', stopDraw);
+
+document.getElementById('clearCanvas').addEventListener('click', () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  saveData();
+});
+
+document.getElementById('uploadSketch').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const ratio = Math.min(canvas.width / img.width, canvas.height / img.height);
+    const w = img.width * ratio;
+    const h = img.height * ratio;
+    ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    saveData();
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+// ========== 作品表格 ==========
+function renderWorks() {
+  const tbody = document.getElementById('worksBody');
+  tbody.innerHTML = '';
+  works.forEach((w, i) => {
+    const tr = document.createElement('tr');
+    tr.className = 'work-row border-b';
+    tr.innerHTML = `
+      <td class="px-3 py-2 text-center text-gray-500">${i + 1}</td>
+      <td class="px-3 py-2">
+        <input type="text" placeholder="作品名稱" value="${w.name || ''}" data-index="${i}" data-field="name" class="work-input w-full px-2 py-1 border border-gray-200 rounded mb-1">
+        <input type="text" placeholder="形式／材料" value="${w.media || ''}" data-index="${i}" data-field="media" class="work-input w-full px-2 py-1 border border-gray-200 rounded text-sm">
+      </td>
+      <td class="px-3 py-2">
+        <textarea placeholder="與主題的關係" data-index="${i}" data-field="relation" class="work-input w-full px-2 py-1 border border-gray-200 rounded" rows="2">${w.relation || ''}</textarea>
+      </td>
+      <td class="px-3 py-2 no-print text-center">
+        ${works.length > 3 ? `<button type="button" class="text-red-500 text-xs remove-work" data-index="${i}">刪除</button>` : ''}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+  updateKeepOneSelect();
+  bindWorkEvents();
+}
+
+function bindWorkEvents() {
+  document.querySelectorAll('.work-input').forEach(el => {
+    el.addEventListener('input', (e) => {
+      const i = parseInt(e.target.dataset.index);
+      const field = e.target.dataset.field;
+      works[i][field] = e.target.value;
+      updateKeepOneSelect();
+      saveData();
+    });
+  });
+  document.querySelectorAll('.remove-work').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const i = parseInt(e.target.dataset.index);
+      works.splice(i, 1);
+      renderWorks();
+      saveData();
+    });
+  });
+}
+
+function updateKeepOneSelect() {
+  const sel = document.getElementById('keepOne');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">請選擇</option>';
+  works.forEach((w, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `作品 ${i + 1}${w.name ? '：' + w.name : ''}`;
+    sel.appendChild(opt);
+  });
+  if (current && current < works.length) sel.value = current;
+}
+
+document.getElementById('addWorkBtn').addEventListener('click', () => {
+  if (works.length >= 5) return alert('最多只能新增 5 件作品');
+  works.push({ name: '', media: '', relation: '' });
+  renderWorks();
+  saveData();
+});
+
+// ========== 儲存與載入 ==========
+function collectData() {
+  const audience = Array.from(document.querySelectorAll('.audience-check:checked')).map(c => c.value);
+  const checks = Array.from(document.querySelectorAll('.check-item:checked')).map(c => c.value);
+  const spaceType = document.querySelector('input[name="spaceType"]:checked')?.value || '';
+  return {
+    className: document.getElementById('className').value,
+    studentName: document.getElementById('studentName').value,
+    seatNumber: document.getElementById('seatNumber').value,
+    concerns: document.getElementById('concerns').value,
+    whyExhibition: document.getElementById('whyExhibition').value,
+    mainTitle: document.getElementById('mainTitle').value,
+    subTitle: document.getElementById('subTitle').value,
+    audience,
+    audienceOther: document.getElementById('audienceOther').value,
+    curatorialConcept: document.getElementById('curatorialConcept').value,
+    works,
+    keepOne: document.getElementById('keepOne').value,
+    keepOneReason: document.getElementById('keepOneReason').value,
+    firstSight: document.getElementById('firstSight').value,
+    firstSightReason: document.getElementById('firstSightReason').value,
+    spaceType,
+    spaceSetting: document.getElementById('spaceSetting').value,
+    checks,
+    aiAssistance: document.getElementById('aiAssistance').value,
+    ownDecisions: document.getElementById('ownDecisions').value,
+    kuulaUrl: document.getElementById('kuulaUrl').value,
+    peerFeedback: document.getElementById('peerFeedback').value,
+    revisionPlan: document.getElementById('revisionPlan').value,
+    curatingDifference: document.getElementById('curatingDifference').value,
+    sketch: canvas.toDataURL()
+  };
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+  } catch (e) { console.warn('儲存失敗', e); }
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) { renderWorks(); return; }
+    const d = JSON.parse(raw);
+    document.getElementById('className').value = d.className || '';
+    document.getElementById('studentName').value = d.studentName || '';
+    document.getElementById('seatNumber').value = d.seatNumber || '';
+    document.getElementById('concerns').value = d.concerns || '';
+    document.getElementById('whyExhibition').value = d.whyExhibition || '';
+    document.getElementById('mainTitle').value = d.mainTitle || '';
+    document.getElementById('subTitle').value = d.subTitle || '';
+    document.getElementById('audienceOther').value = d.audienceOther || '';
+    document.getElementById('curatorialConcept').value = d.curatorialConcept || '';
+    document.getElementById('keepOneReason').value = d.keepOneReason || '';
+    document.getElementById('firstSight').value = d.firstSight || '';
+    document.getElementById('firstSightReason').value = d.firstSightReason || '';
+    document.getElementById('spaceSetting').value = d.spaceSetting || '';
+    document.getElementById('aiAssistance').value = d.aiAssistance || '';
+    document.getElementById('ownDecisions').value = d.ownDecisions || '';
+    document.getElementById('kuulaUrl').value = d.kuulaUrl || '';
+    document.getElementById('peerFeedback').value = d.peerFeedback || '';
+    document.getElementById('revisionPlan').value = d.revisionPlan || '';
+    document.getElementById('curatingDifference').value = d.curatingDifference || '';
+    if (d.audience) {
+      document.querySelectorAll('.audience-check').forEach(c => {
+        c.checked = d.audience.includes(c.value);
+      });
+    }
+    if (d.spaceType) {
+      const r = document.querySelector(`input[name="spaceType"][value="${d.spaceType}"]`);
+      if (r) r.checked = true;
+    }
+    if (d.checks) {
+      document.querySelectorAll('.check-item').forEach(c => {
+        c.checked = d.checks.includes(c.value);
+      });
+    }
+    if (d.works && d.works.length) works = d.works;
+    renderWorks();
+    if (d.keepOne !== undefined && d.keepOne !== '') {
+      setTimeout(() => { document.getElementById('keepOne').value = d.keepOne; }, 50);
+    }
+    if (d.sketch) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0);
+      img.src = d.sketch;
+    }
+  } catch (e) { console.warn('載入失敗', e); renderWorks(); }
+}
+
+// 綁定所有輸入自動儲存
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  if (!el.classList.contains('work-input')) {
+    el.addEventListener('input', saveData);
+    el.addEventListener('change', saveData);
+  }
+});
+
+// QR 預覽
+document.getElementById('qrUpload').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = document.getElementById('qrPreview');
+  img.src = URL.createObjectURL(file);
+  img.classList.remove('hidden');
+});
+
+// 匯出
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const d = collectData();
+  const lines = [
+    `【04 漫遊美術館｜我的 VR 虛擬策展學習單】`,
+    `班級：${d.className}　姓名：${d.studentName}　座號：${d.seatNumber}`,
+    ``,
+    `01 從生活出發`,
+    `最在意的事／心情：${d.concerns}`,
+    `為什麼想做成展覽：${d.whyExhibition}`,
+    ``,
+    `02 策展提案`,
+    `主標題：${d.mainTitle}`,
+    `副標題：${d.subTitle || '（無）'}`,
+    `邀請對象：${[...d.audience, d.audienceOther].filter(Boolean).join('、')}`,
+    `策展理念：${d.curatorialConcept}`,
+    ``,
+    `03 作品選擇`,
+    ...d.works.map((w, i) => `作品${i+1}：${w.name || '（未填）'}／${w.media || ''}　關係：${w.relation || ''}`),
+    `最想保留：作品${parseInt(d.keepOne)+1 || '未選'}　原因：${d.keepOneReason}`,
+    ``,
+    `04 展場規劃`,
+    `第一眼：${d.firstSight}　原因：${d.firstSightReason}`,
+    ``,
+    `05 AI × VR`,
+    `空間類型：${d.spaceType}`,
+    `空間設定：${d.spaceSetting}`,
+    `AI 協助：${d.aiAssistance}`,
+    `自己決定：${d.ownDecisions}`,
+    `Kuula 網址：${d.kuulaUrl}`,
+    ``,
+    `06 反思`,
+    `同學最有感覺：${d.peerFeedback}`,
+    `想再調整：${d.revisionPlan}`,
+    `策展與單純展出的不同：${d.curatingDifference}`
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `VR策展學習單_${d.studentName || '未命名'}.txt`;
+  a.click();
+});
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('確定要清除所有填寫內容嗎？此動作無法復原。')) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// 初始化
+loadData();
+</script>
+</body>
+</html>
